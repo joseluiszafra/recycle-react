@@ -19,6 +19,7 @@ function  AddUser(){
     let [password,setPassword] = useState("")
     let [avatar,setAvatar] = useState("")
     let [rol,setRol] = useState("")
+    let [error, setError] = useState(null)
     
     return <>
             <Header />
@@ -34,7 +35,7 @@ function  AddUser(){
                         })
                         navigate("/", { replace: true })
                     })
-                    .catch(e => console.log(e))
+                    .catch(() => setError("No se pudo crear el usuario. Inténtalo de nuevo."))
                     
 
                 } }>
@@ -47,6 +48,8 @@ function  AddUser(){
                     
                     <input type="submit" value="Crear Usuario" />
                 </form>
+                
+                {error && <p className="error">{error}</p>}
             </main>
             </>
 }

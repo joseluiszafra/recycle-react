@@ -1,5 +1,5 @@
 function MyAccount(){
-    return <h2>mis datos</h2>
+    return <h2>En mantenimiento...</h2>
 }
 
 export default MyAccount

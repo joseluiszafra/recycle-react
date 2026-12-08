@@ -9,12 +9,18 @@ function MyProducts() {
 
     let {token} = useContext(Contexto)
     let [productos,setProductos] = useState([])
+    let [cargando, setCargando] = useState(true)
+    let [error, setError] = useState(null)
 
     useEffect(() => {
+        setCargando(true)
+        setError(null)
+
         if(token){
             obtenerMisProductos(token)
             .then(productos => setProductos(productos))
-            .catch(e => console.log(e))
+            .catch(() => setError("No se pudieron cargar los productos. Inténtalo de nuevo."))
+            .finally(() => setCargando(false))
         }
     }, [])
 
@@ -44,23 +50,27 @@ function MyProducts() {
             <Header />
             <main>
                 <h1>Mis productos.</h1>
-                <ul className="product__gallery">
-                    {
-                        productos.map(({_id,titulo,descripcion,precio,categoria,estado,imagenes,metodoEntrega,disponible}) => <Product key={_id}
-                                                            id={_id}
-                                                            titulo={titulo}
-                                                            descripcion={descripcion}
-                                                            precio={precio}
-                                                            categoria={categoria}
-                                                            estado={estado}
-                                                            imagenes={imagenes}
-                                                            metodoEntrega={metodoEntrega}
-                                                            disponible={disponible}
-                                                            borrarProducto={borrarProducto}
-                                                            actualizarProducto={actualizarProducto}
-                                                    />)
-                    }
-                </ul>
+                {cargando && <p>Cargando productos...</p>}
+                {error && <p className="error">{error}</p>}
+                {!cargando && !error && (
+                    <ul className="product__gallery">
+                        {
+                            productos.map(({_id,titulo,descripcion,precio,categoria,estado,imagenes,metodoEntrega,disponible}) => <Product key={_id}
+                                                                id={_id}
+                                                                titulo={titulo}
+                                                                descripcion={descripcion}
+                                                                precio={precio}
+                                                                categoria={categoria}
+                                                                estado={estado}
+                                                                imagenes={imagenes}
+                                                                metodoEntrega={metodoEntrega}
+                                                                disponible={disponible}
+                                                                borrarProducto={borrarProducto}
+                                                                actualizarProducto={actualizarProducto}
+                                                        />)
+                        }
+                    </ul>
+                )}
             </main>
             <Footer />
             </>

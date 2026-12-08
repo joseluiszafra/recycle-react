@@ -10,6 +10,7 @@ import { crearProductoAPI } from "../services/productosAPIs"
 function  AddProduct(){
 
     let {token} = useContext(Contexto)
+    let [error, setError] = useState(null)
     let [productos,setProductos] = useState([])
     let [titulo,setTitulo] = useState("")
     let [descripcion,setDescripcion] = useState("")
@@ -50,7 +51,7 @@ function  AddProduct(){
                         })
                         navigate("/", { replace: true })
                     })
-                    .catch(e => console.log(e))
+                    .catch(() => setError("No se pudo crear el producto. Inténtalo de nuevo."))
                     
 
                 } }>
@@ -104,6 +105,7 @@ function  AddProduct(){
             ) : (
                 <h2>Inicia sesion o crea una cuenta para empezar a vender</h2>
             )}
+            {error && <p className="error">{error}</p>}
             </main>
             <Footer />
             </>
