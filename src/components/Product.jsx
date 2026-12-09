@@ -19,12 +19,12 @@ function Product({id,titulo,descripcion,precio,categoria,estado,imagenes,metodoE
                     <p>{ descripcion }</p>
                     <div className="bottom">
                         <span>{ precio } €</span>
-                        {/* {misProductos && (
-                            <> */}
+                        {misProductos && (
+                            <>
                                 <button onClick={() => setEditando(true)}>editar</button>
                                 <button onClick={() => setBorrando(true)}>borrar</button>
-                            {/* </>
-                        )} */}
+                            </>
+                        )}
                     </div>
                 </div>
             </li>
