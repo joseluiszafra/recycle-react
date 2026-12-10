@@ -22,7 +22,6 @@ function Header() {
                 <ul>
                     <li><Link to="/">Inicio</Link></li>
                     <li><Link to="/add">Vender producto</Link></li>
-
                     {token ? <>
                         <li className="menu-cuenta">
                             <button type="button" onClick={() => setMenuAbierto(!menuAbierto)} >

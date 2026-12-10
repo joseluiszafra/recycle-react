@@ -15,12 +15,12 @@ const router = createBrowserRouter([
     errorElement : <h1>not found 404...</h1>
   },
   {
-    path : "/add",
-    element : <AddProduct />
-  },
-  {
     path : "/login",
     element : <Login />
+  },
+  {
+    path : "/add",
+    element : <AddProduct />
   },
   {
     path :"/my-products",
