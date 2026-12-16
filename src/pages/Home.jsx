@@ -44,7 +44,7 @@ function Home() {
 
     return <>
             <Header />
-            <main>
+            <main className="block">
                 <h1>Segunda mano, primera opción.</h1>
                 {cargando && <p>Cargando productos...</p>}
                 {error && <p className="error">{error}</p>}

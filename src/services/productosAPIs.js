@@ -13,6 +13,17 @@ export async function obtenerProductos() {
     throw new Error("Error al obtener los productos");
 }
 
+// IMPORTAR UN PRODUCTO ESPECIFICO
+export async function obtenerProducto(id) {
+    const respuesta = await fetch(`${BASE_URL}/productos/${id}`);
+
+    if (respuesta.status == 200) {
+        return respuesta.json()
+    }
+    
+    throw new Error("Error al obtener el producto");
+}
+
 // IMPORTAR PRODUCTOS DE UN USUARIO
 export async function obtenerMisProductos(token) {
     const respuesta = await fetch(`${BASE_URL}/productosDeUsuario`,{

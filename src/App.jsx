@@ -4,6 +4,7 @@ import Home from "./pages/Home.jsx"
 import AddProduct from './pages/AddProduct.jsx'
 import Login from './pages/Login.jsx'
 import MyProducts from './pages/MyProducts.jsx'
+import ProductDetail from "./pages/ProductDetail"
 import MyAccount from './pages/MyAccount.jsx'
 import AddUser from './pages/AddUser.jsx'
 import Contexto from './context/Contexto.jsx'
@@ -27,6 +28,10 @@ const router = createBrowserRouter([
     element : <MyProducts />
   },
   {
+    path: "/product/:id",
+    element: <ProductDetail />
+  },
+  {
     path :"/add-user",
     element : <AddUser />
   },
@@ -38,8 +43,9 @@ const router = createBrowserRouter([
 
 function App() {
   let [token,setToken] = useState(() => localStorage.getItem("token") || "")
+  let [avatar, setAvatar] = useState(() => localStorage.getItem("avatar") || "")
 
-  return <Contexto.Provider value={ {token,setToken} }>
+  return <Contexto.Provider value={ {token,setToken,avatar,setAvatar} }>
             <RouterProvider router={router}/>
           </Contexto.Provider>
 }

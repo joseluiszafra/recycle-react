@@ -48,7 +48,7 @@ function MyProducts() {
 
     return <>
             <Header />
-            <main>
+            <main className="block">
                 <h1>Mis productos.</h1>
                 {cargando && <p>Cargando productos...</p>}
                 {error && <p className="error">{error}</p>}

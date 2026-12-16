@@ -1,59 +1,66 @@
-import { useState, useContext } from "react"
-import { Link, useNavigate } from "react-router-dom"
+import { useState,useContext } from "react"
+import { Link,useNavigate } from "react-router-dom"
+import { RiUser3Line } from "@remixicon/react";
 import Contexto from "../context/Contexto"
 import recycleLogo from "../media/recycle.svg"
 
+
 function Header() {
-    let { token, setToken } = useContext(Contexto)
-    let [menuAbierto, setMenuAbierto] = useState(false)
+    let { token,setToken,avatar,setAvatar } = useContext(Contexto)
+    let [menuAbierto,setMenuAbierto] = useState(false)
     let navigate = useNavigate()
 
     let cerrarSesion = () => {
         localStorage.removeItem("token")
         setToken("")
+        localStorage.removeItem("avatar")
+        setAvatar("")
         setMenuAbierto(false)
         navigate("/")
     }
 
     return <>
-        <header>
-            <Link to="/"><img src={recycleLogo} alt="logo" /></Link>
-            <nav>
-                <ul>
-                    <li><Link to="/">Inicio</Link></li>
-                    <li><Link to="/add">Vender producto</Link></li>
-                    {token ? <>
-                        <li className="menu-cuenta">
-                            <button type="button" onClick={() => setMenuAbierto(!menuAbierto)} >
-                                Mi cuenta
-                            </button>
+        <header className="header">
+            <div className="header__container block">
+                <Link to="/"><img src={recycleLogo} alt="logo" className="header__logo"/></Link>
+                <nav>
+                    <ul className="header__menu">
+                        {token ? <>
+                            <li className="header__menu-cuenta">
+                                <img
+                                    src={avatar}
+                                    alt="Avatar"
+                                    className="header__menu-user"
+                                    onClick={() => setMenuAbierto(!menuAbierto)}
+                                />
 
-                            {menuAbierto && (
-                                <ul className="desplegable">
-                                    <li>
-                                        <Link to="/my-products" onClick={() => setMenuAbierto(false)}>
-                                            Ver mis productos
-                                        </Link>
-                                    </li>
-                                    <li>
-                                        <Link to="/my-account" onClick={() => setMenuAbierto(false)}>
-                                            Mis datos
-                                        </Link>
-                                    </li>
-                                    <li>
-                                        <button type="button" onClick={cerrarSesion}>
-                                            Cerrar sesión
-                                        </button>
-                                    </li>
-                                </ul>
-                            )}
-                        </li>
-                    </> : <>
-                        <li><Link to="/login">Iniciar sesión</Link></li>
-                        <li><Link to="/add-user">Crear usuario</Link></li>
-                    </>}
-                </ul>
-            </nav>
+                                {menuAbierto && (
+                                    <ul className="header__menu-desplegable">
+                                        <li>
+                                            <Link to="/my-products" onClick={() => setMenuAbierto(false)} className="desplegable__item">
+                                                Ver mis productos
+                                            </Link>
+                                        </li>
+                                        <li>
+                                            <Link to="/my-account" onClick={() => setMenuAbierto(false)} className="desplegable__item">
+                                                Mis datos
+                                            </Link>
+                                        </li>
+                                        <li>
+                                            <button onClick={cerrarSesion} className="desplegable__item button">
+                                                Cerrar sesión
+                                            </button>
+                                        </li>
+                                    </ul>
+                                )}
+                            </li>
+                        </> : <>
+                            <li><Link to="/login" className="header__menu-user"><RiUser3Line size={20}/></Link></li>
+                        </>}
+                        <li><Link to="/add" className="header__menu-button">Vender producto</Link></li>
+                    </ul>
+                </nav>
+            </div>
         </header>
     </>
 }

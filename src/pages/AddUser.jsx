@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { useNavigate } from "react-router-dom"
-import { crearUsuarioAPI } from "../services/usuariosAPISs"
+import { crearUsuarioAPI } from "../services/usuariosAPIs"
 import Header from "../components/Header"
 
 
