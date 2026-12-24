@@ -1,6 +1,4 @@
-const BASE_URL = import.meta.env.VITE_VERCEL_URL;
-
-console.log(BASE_URL);
+const BASE_URL = import.meta.env.VITE_RENDER_URL;
 
 //IMPORTAR TODOS LOS PRODUCTOS
 export async function obtenerProductos() {
@@ -39,8 +37,8 @@ export async function obtenerMisProductos(token) {
     throw new Error("Error al obtener los productos");
 }
 
-// CREAR
-export async function crearProductoAPI(datosProducto, token) {
+// CREAR PRODUCTO
+export async function crearProductoAPI(datosProducto,token) {
     const respuesta = await fetch(`${BASE_URL}/productos/nuevo`, {
         method: "POST",
         body: JSON.stringify(datosProducto),
@@ -54,11 +52,11 @@ export async function crearProductoAPI(datosProducto, token) {
         return respuesta.json()
     }
     
-    throw new Error("Error al obtener los productos");
+    throw new Error("Error al crear el producto");
 }
 
-// ACTUALIZAR
-export async function actualizarProductoAPI(id, datosActualizados, token) {
+// ACTUALIZAR PRODUCTO
+export async function actualizarProductoAPI(id,datosActualizados,token) {
     const respuesta = await fetch(`${BASE_URL}/productos/actualizar/${id}`, {
         method: "PATCH",
         body: JSON.stringify(datosActualizados),
@@ -72,11 +70,11 @@ export async function actualizarProductoAPI(id, datosActualizados, token) {
         return true
     }
 
-    throw new Error("Error al borrar el producto");
+    throw new Error("Error al actualizar el producto");
 }
 
-// BORRAR
-export async function borrarProductoAPI(id, token) {
+// BORRAR PRODUCTO
+export async function borrarProductoAPI(id,token) {
     const respuesta = await fetch(`${BASE_URL}/productos/borrar/${id}`, {
         method: "DELETE",
         headers: {

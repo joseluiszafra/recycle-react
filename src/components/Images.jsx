@@ -1,43 +1,20 @@
-import { useState, useRef } from "react"
+import { useState,useRef } from "react"
+import { subirACloudinary } from "../services/cloudinaryAPI"
 import {
     RiImageAddLine,
     RiDeleteBinLine,
     RiLoader4Line
 } from "@remixicon/react"
 
-const CLOUD_NAME = "d2cscfkk"
-const UPLOAD_PRESET = "recycle"
-const MAX_FOTOS = 5
-
 function Images({ imagenes = [], setImagenes }) {
-    const [subiendo, setSubiendo] = useState(false)
-    const [indiceActivo, setIndiceActivo] = useState(0)
-    const [error, setError] = useState("")
+    const [subiendo,setSubiendo] = useState(false)
+    const [indiceActivo,setIndiceActivo] = useState(0)
+    const [error,setError] = useState("")
 
     const inputAddRef = useRef(null)
 
     const indiceSeguro = indiceActivo < imagenes.length ? indiceActivo : 0
     const imagenPrincipal = imagenes[indiceSeguro] || ""
-
-    const subirACloudinary = async (archivo) => {
-        const formData = new FormData()
-        formData.append("file", archivo)
-        formData.append("upload_preset", UPLOAD_PRESET)
-
-        const res = await fetch(
-            `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`,
-            {
-                method: "POST",
-                body: formData
-            }
-        )
-
-        const data = await res.json()
-        if (!data.secure_url) {
-            throw new Error("No se pudo obtener la URL de Cloudinary")
-        }
-        return data.secure_url
-    }
 
     const handleAgregarImagenes = async (e) => {
         const archivos = Array.from(e.target.files || [])
@@ -45,7 +22,7 @@ function Images({ imagenes = [], setImagenes }) {
         if (archivos.length === 0) return
 
         setError("")
-        const espacioDisponible = MAX_FOTOS - imagenes.length
+        const espacioDisponible = 5 - imagenes.length
         const archivosASubir = archivos.slice(0, espacioDisponible)
 
         if (archivosASubir.length === 0) {
@@ -77,9 +54,9 @@ function Images({ imagenes = [], setImagenes }) {
         }
     }
 
-    return (
+    return <>
         <div className="images-gallery">
-            {imagenPrincipal ? (
+            {imagenPrincipal ? <>
                 <div className="images-gallery__preview">
                     <img
                         src={imagenPrincipal}
@@ -100,31 +77,31 @@ function Images({ imagenes = [], setImagenes }) {
 
                     {subiendo && (
                         <div className="images-gallery__uploading-overlay">
-                            <RiLoader4Line size={24} className="images-gallery__spin" />
+                            <RiLoader4Line size={24} className="spin" />
                             <span>Subiendo a Cloudinary...</span>
                         </div>
                     )}
                 </div>
-            ) : (
+            </> : <>
                 <button
                     type="button"
                     className="images-gallery__empty"
                     onClick={() => inputAddRef.current?.click()}
                     disabled={subiendo}
                 >
-                    {subiendo ? (
+                    {subiendo ? <>
                         <>
-                            <RiLoader4Line size={28} className="images-gallery__spin" />
+                            <RiLoader4Line size={28} className="spin" />
                             <span>Subiendo imágenes...</span>
                         </>
-                    ) : (
+                    </> : <>
                         <>
                             <RiImageAddLine size={28} />
                             <span>Haz clic para subir hasta 5 fotografías</span>
                         </>
-                    )}
+                    </>}
                 </button>
-            )}
+            </>}
 
             <div className="images-gallery__thumbs">
                 {imagenes.map((url, index) => (
@@ -141,7 +118,7 @@ function Images({ imagenes = [], setImagenes }) {
                     </button>
                 ))}
 
-                {imagenes.length < MAX_FOTOS && (
+                {imagenes.length < 5 && (
                     <button
                         type="button"
                         className="images-gallery__add-box"
@@ -160,13 +137,13 @@ function Images({ imagenes = [], setImagenes }) {
                 accept="image/*"
                 multiple
                 onChange={handleAgregarImagenes}
-                disabled={subiendo || imagenes.length >= MAX_FOTOS}
+                disabled={subiendo || imagenes.length >= 5}
                 hidden
             />
 
             {error && <p className="images-gallery__error">{error}</p>}
         </div>
-    )
+    </>
 }
 
 export default Images

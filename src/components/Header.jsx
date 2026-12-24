@@ -28,7 +28,7 @@ function Header() {
                         {token ? <>
                             <li className="header__menu-cuenta">
                                 <img
-                                    src={avatar}
+                                    src={avatar ? avatar : "https://res.cloudinary.com/d2cscfkk/image/upload/v1797803028/user_3.png"}
                                     alt="Avatar"
                                     className="header__menu-user"
                                     onClick={() => setMenuAbierto(!menuAbierto)}
@@ -57,7 +57,7 @@ function Header() {
                         </> : <>
                             <li><Link to="/login" className="header__menu-user"><RiUser3Line size={20}/></Link></li>
                         </>}
-                        <li><Link to="/add" className="header__menu-button">Vender producto</Link></li>
+                        <li><Link to="/add" className="btn-primary btn--sm">Vender producto</Link></li>
                     </ul>
                 </nav>
             </div>

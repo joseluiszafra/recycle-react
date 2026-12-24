@@ -1,4 +1,5 @@
-import { useState, useContext } from "react"
+import { useState,useContext } from "react"
+import { borrarProductoAPI } from "../services/productosAPIs"
 import {
     RiAlertFill,
     RiCloseLine,
@@ -6,7 +7,6 @@ import {
     RiDeleteBinLine
 } from "@remixicon/react"
 import Contexto from "../context/Contexto"
-import { borrarProductoAPI } from "../services/productosAPIs"
 
 function ModDelete({ id, titulo, precio, imagenes, estado, borrarProducto, setBorrando }) {
     let { token } = useContext(Contexto)
@@ -30,7 +30,7 @@ function ModDelete({ id, titulo, precio, imagenes, estado, borrarProducto, setBo
             })
     }
 
-    return (
+    return <>
         <div className="modal-borrar">
             <div className="modal-borrar__card">
                 <div className="modal-borrar__header">
@@ -51,9 +51,7 @@ function ModDelete({ id, titulo, precio, imagenes, estado, borrarProducto, setBo
                     ¿Seguro que quieres eliminar este producto?
                 </h2>
                 <p className="modal-borrar__desc">
-                    Esta acción no se puede deshacer. El artículo{" "}
-                    <span>“{titulo}”</span> dejará de estar visible en el catálogo
-                    público y se cancelarán todas las consultas y ofertas activas asociadas.
+                    Esta acción no se puede deshacer. El artículo <span>“{titulo}”</span> dejará de estar visible en el catálogo público y se cancelarán todas las consultas y ofertas activas asociadas.
                 </p>
                 <div className="modal-borrar__product">
                     {imagenes?.[0] ? (
@@ -87,7 +85,7 @@ function ModDelete({ id, titulo, precio, imagenes, estado, borrarProducto, setBo
                 <div className="modal-borrar__actions">
                     <button
                         type="button"
-                        className="modal-borrar__btn-cancel"
+                        className="btn-secondary"
                         onClick={() => setBorrando(false)}
                         disabled={eliminando}
                     >
@@ -95,7 +93,7 @@ function ModDelete({ id, titulo, precio, imagenes, estado, borrarProducto, setBo
                     </button>
                     <button
                         type="button"
-                        className="modal-borrar__btn-delete"
+                        className="btn-danger-solid"
                         onClick={handleEliminar}
                         disabled={eliminando}
                     >
@@ -105,7 +103,7 @@ function ModDelete({ id, titulo, precio, imagenes, estado, borrarProducto, setBo
                 </div>
             </div>
         </div>
-    )
+    </>
 }
 
 export default ModDelete

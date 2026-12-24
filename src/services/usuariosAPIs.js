@@ -1,22 +1,10 @@
-const BASE_URL = import.meta.env.VITE_VERCEL_URL;
-
-async function lanzarErrorAPI(respuesta, mensajePorDefecto) {
-    try {
-        const data = await respuesta.json();
-        throw new Error(data.error || mensajePorDefecto);
-    } catch (e) {
-        if (e.message && e.message !== "Unexpected end of JSON input") {
-            throw e;
-        }
-        throw new Error(mensajePorDefecto);
-    }
-}
+const BASE_URL = import.meta.env.VITE_RENDER_URL;
 
 // INICIAR SESIÓN
-export async function loginUsuarioAPI(email, password) {
+export async function loginUsuarioAPI(email,password) {
     const respuesta = await fetch(`${BASE_URL}/login`, {
         method: "POST",
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({ email,password }),
         headers: {
             "Content-Type": "application/json"
         }
@@ -26,7 +14,7 @@ export async function loginUsuarioAPI(email, password) {
         return respuesta.json();
     }
 
-    await lanzarErrorAPI(respuesta, "Usuario o contraseña incorrectos");
+    throw new Error("Usuario o contraseña incorrectos");
 }
 
 // LEER DATOS DEL USUARIO LOGUEADO
@@ -41,7 +29,7 @@ export async function leerUsuarioAPI(token) {
         return respuesta.json();
     }
 
-    await lanzarErrorAPI(respuesta, "Error al obtener los datos del usuario");
+    throw new Error("Error al obtener los datos del usuario");
 }
 
 // CREAR USUARIO
@@ -58,11 +46,11 @@ export async function crearUsuarioAPI(datosUsuario) {
         return respuesta.json();
     }
 
-    await lanzarErrorAPI(respuesta, "Error al crear el usuario");
+    throw new Error("Error al crear el usuario");
 }
 
 // ACTUALIZAR USUARIO
-export async function actualizarUsuarioAPI(id, datosActualizados, token) {
+export async function actualizarUsuarioAPI(id,datosActualizados,token) {
     const respuesta = await fetch(`${BASE_URL}/usuarios/actualizar/${id}`, {
         method: "PATCH",
         body: JSON.stringify(datosActualizados),
@@ -76,11 +64,12 @@ export async function actualizarUsuarioAPI(id, datosActualizados, token) {
         return true;
     }
 
-    await lanzarErrorAPI(respuesta, "Error al actualizar el usuario");
+    throw new Error("Error al actualizar el usuario");
+    
 }
 
 // BORRAR USUARIO
-export async function borrarUsuarioAPI(id, token) {
+export async function borrarUsuarioAPI(id,token) {
     const respuesta = await fetch(`${BASE_URL}/usuarios/borrar/${id}`, {
         method: "DELETE",
         headers: {
@@ -92,5 +81,5 @@ export async function borrarUsuarioAPI(id, token) {
         return true;
     }
 
-    await lanzarErrorAPI(respuesta, "Error al borrar el usuario");
+    throw new Error("Error al borrar el usuario");
 }
