@@ -110,8 +110,7 @@ function AddUser() {
                 apellido: apellidoLimpio,
                 email: emailLimpio,
                 password,
-                avatar,
-                rol: "user"
+                avatar
             })
 
             navigate("/login", { replace: true })
